@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <script>document.documentElement.classList.add('js');</script>
-<style>.skip-link{position:absolute;left:12px;top:-60px;z-index:2000}.skip-link:focus{top:0}</style>
+<style>.skip-link{position:absolute;left:12px;top:-60px;z-index:2000}.skip-link:focus{top:0}  @media (prefers-reduced-motion: reduce) {
+    .asset-block-media::after { animation: none; }
+  }
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Melitrix, Platform</title>
@@ -97,9 +100,26 @@
     overflow: hidden;
     aspect-ratio: 5 / 6;
     box-shadow: var(--shadow-lg);
-    background: linear-gradient(160deg, #0a2540 0%, #123a6b 100%);
+    background:
+      radial-gradient(96% 70% at 78% 8%, #1b4175 0%, rgba(27,65,117,0) 62%),
+      linear-gradient(160deg, #0d2c4d 0%, #0a2540 46%, #071d33 100%);
     display: flex; flex-direction: column; justify-content: space-between;
     padding: 40px 36px;
+  }
+  /* A slow wash so the panel reads as lit, not as an empty black rectangle. */
+  .asset-block-media::after {
+    content: '';
+    position: absolute; inset: -25%;
+    background:
+      radial-gradient(38% 42% at 72% 24%, rgba(0,139,222,0.34) 0%, rgba(0,139,222,0) 70%),
+      radial-gradient(30% 34% at 22% 82%, rgba(0,155,222,0.18) 0%, rgba(0,155,222,0) 74%);
+    animation: panel-drift 26s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes panel-drift {
+    from { transform: translate3d(-3%, -2%, 0) scale(1); }
+    to   { transform: translate3d(3%, 3%, 0) scale(1.1); }
   }
   .asset-block-media::before {
     content: '';
@@ -115,8 +135,10 @@
     font-family: 'Playfair Display', serif;
     font-size: 6rem;
     font-weight: 700;
-    color: rgba(255,255,255,0.14);
     line-height: 0.9;
+    background: linear-gradient(150deg, rgba(255,255,255,0.58) 0%, rgba(150,205,245,0.22) 70%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
   }
   .panel-caption { position: relative; z-index: 2; color: white; }
   .media-badge-tag {
@@ -403,7 +425,7 @@
       <a href="contact.html" class="btn btn-outline">Discuss a specialty program</a>
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
-      <span class="panel-index">01</span>
+      <span class="panel-index" aria-hidden="true">01</span>
       <div class="panel-caption">
         <div class="media-badge-tag">Lead program</div>
         <div class="media-badge-text">MT-01, a 505(b)(2) combination reformulation in stability studies.</div>
@@ -432,7 +454,7 @@
       <a href="contact.html" class="btn btn-outline">Explore a generics partnership</a>
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
-      <span class="panel-index">02</span>
+      <span class="panel-index" aria-hidden="true">02</span>
       <div class="panel-caption">
         <div class="media-badge-tag">Manufacturing</div>
         <div class="media-badge-text">Dedicated European capacity for sterile injectables and liquids.</div>
@@ -461,7 +483,7 @@
       <a href="contact.html" class="btn btn-outline">Discuss distribution</a>
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
-      <span class="panel-index">03</span>
+      <span class="panel-index" aria-hidden="true">03</span>
       <div class="panel-caption">
         <div class="media-badge-tag">In development</div>
         <div class="media-badge-text">30 formulations, 20 color cosmetics and 10 nutraceuticals.</div>
@@ -490,7 +512,7 @@
       <a href="contact.html" class="btn btn-outline">Request an engagement</a>
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
-      <span class="panel-index">04</span>
+      <span class="panel-index" aria-hidden="true">04</span>
       <div class="panel-caption">
         <div class="media-badge-tag">For partners</div>
         <div class="media-badge-text">Regulatory, formulation, and market-access support, on demand.</div>
@@ -505,24 +527,22 @@
     <div>
       <div class="asset-block-num reveal">05 &middot; CAPABILITY</div>
       <h2 class="reveal reveal-delay-1">CDMO &amp; Manufacturing</h2>
-      <p class="lead reveal reveal-delay-2">Access to dedicated European manufacturing capacity and a vetted network of development, manufacturing, and distribution partners across Europe, India, and emerging markets.</p>
+      <p class="lead reveal reveal-delay-2">Access to dedicated European manufacturing capacity and a vetted network of development and manufacturing partners across Europe and India.</p>
       <ul class="asset-detail-list reveal reveal-delay-3">
         <li><span><strong>Sterile injectables and liquids</strong>, a dedicated European manufacturing base for these forms.</span></li>
         <li><span><strong>Solid dose and semi-solids</strong> through EU-GMP and WHO-GMP partner sites.</span></li>
-        <li><span><strong>Distribution reach</strong> into EMEA, India, and selected emerging markets through commercial partners.</span></li>
       </ul>
       <div class="pathway-tags reveal reveal-delay-3">
         <span class="pathway-tag">EU-GMP</span>
         <span class="pathway-tag">WHO-GMP</span>
-        <span class="pathway-tag">Distribution Network</span>
       </div>
       <a href="contact.html" class="btn btn-outline">Explore manufacturing access</a>
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
-      <span class="panel-index">05</span>
+      <span class="panel-index" aria-hidden="true">05</span>
       <div class="panel-caption">
         <div class="media-badge-tag">Network</div>
-        <div class="media-badge-text">European and Indian partners across development, manufacturing, and distribution.</div>
+        <div class="media-badge-text">European and Indian partners across development and manufacturing.</div>
       </div>
     </div>
   </div>
@@ -694,7 +714,7 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="assets/chrome.js?v=1516fb7b"></script>
+<script src="assets/chrome.js?v=8b19e54f"></script>
 <script src="assets/shared.js?v=8a0a67ba"></script>
 <script>MelitrixChrome.mount('assets');</script>
 </body>

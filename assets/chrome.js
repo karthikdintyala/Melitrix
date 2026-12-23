@@ -103,7 +103,7 @@
         <a href="index.html" class="footer-logo" aria-label="Melitrix, home">
           <img src="assets/melitrix-wordmark.png?v=9940b489" alt="Melitrix" class="footer-logo-img">
         </a>
-        <p>A specialty pharmaceutical company and development partner, building its own innovation and generic portfolio and helping others develop, manufacture, and launch across new markets.</p>
+        <p>A specialty pharmaceutical company and development partner, building its own innovation and generic portfolio, with AI-assisted formulation research and European and Indian manufacturing partners.</p>
         <div class="footer-badge">
           <div class="dot-live"></div>
           Open to development and distribution partnerships

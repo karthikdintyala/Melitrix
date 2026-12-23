@@ -124,26 +124,55 @@
     gap: 22px;
   }
   .pillar {
-    background: white;
+    position: relative;
+    background: linear-gradient(168deg, #ffffff 0%, #fbfcfe 100%);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 36px 32px;
+    padding: 38px 32px 34px;
     display: flex; flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    overflow: hidden;
+    transition: transform .5s cubic-bezier(.22,.61,.36,1),
+                box-shadow .5s cubic-bezier(.22,.61,.36,1),
+                border-color .4s ease;
   }
-  .pillar:hover {
-    transform: translateY(-4px);
-    border-color: var(--sky-text);
-    box-shadow: var(--shadow-md);
+  /* A rule that draws itself across the top edge on hover. */
+  .pillar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--sky) 60%, rgba(0,155,222,0) 100%);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .6s cubic-bezier(.22,.61,.36,1);
   }
+  /* A faint wash that rises from the lower corner. */
+  .pillar::after {
+    content: '';
+    position: absolute; inset: auto -40% -60% -40%; height: 160px;
+    background: radial-gradient(60% 100% at 50% 100%, rgba(0,87,184,0.10) 0%, rgba(0,87,184,0) 72%);
+    opacity: 0; transition: opacity .55s ease;
+    pointer-events: none;
+  }
+  .pillar:hover,
+  .pillar:focus-within {
+    transform: translateY(-7px);
+    border-color: rgba(0,118,168,0.40);
+    box-shadow: 0 22px 48px -20px rgba(10,37,64,0.30), 0 2px 6px rgba(10,37,64,0.05);
+  }
+  .pillar:hover::before,
+  .pillar:focus-within::before { transform: scaleX(1); }
+  .pillar:hover::after,
+  .pillar:focus-within::after { opacity: 1; }
+  .pillar > * { position: relative; z-index: 1; }
   .pillar-num {
     font-family: 'Playfair Display', serif;
-    font-size: 0.82rem;
+    font-size: 2.1rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
-    color: var(--sky-text);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: #cfdcea;
     margin-bottom: 16px;
+    transition: color .5s ease;
   }
+  .pillar:hover .pillar-num { color: var(--sky-text); }
   .pillar h3 {
     font-size: 1.2rem;
     font-weight: 700;
@@ -165,7 +194,8 @@
     text-decoration: none;
     letter-spacing: 0.02em;
   }
-  .pillar-link::after { content: ' →'; }
+  .pillar-link::after { content: ' →'; display: inline-block; transition: transform .35s cubic-bezier(.22,.61,.36,1); }
+  .pillar:hover .pillar-link::after { transform: translateX(5px); }
   .pillar-link:hover { color: var(--navy); }
 
   /* ─── METRICS BAND ─── */
@@ -342,6 +372,129 @@
   html:not(.js) .molecule-cap,
   html:not(.js) .molecule-switch,
   html:not(.js) .molecule canvas { display: none; }
+
+  /* ─── AI-ASSISTED R&D ─── */
+  .ai-rnd {
+    position: relative;
+    overflow: hidden;
+    padding: 118px 5%;
+    background:
+      radial-gradient(118% 88% at 12% 0%, #16365f 0%, rgba(22,54,95,0) 58%),
+      linear-gradient(168deg, #0a2540 0%, #071b31 62%, #061627 100%);
+    color: #fff;
+    isolation: isolate;
+  }
+  /* A slow drifting wash, so the panel reads as lit rather than flat black. */
+  .ai-rnd-glow {
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 150%;
+    background:
+      radial-gradient(42% 46% at 78% 26%, rgba(0,113,206,0.30) 0%, rgba(0,113,206,0) 70%),
+      radial-gradient(34% 40% at 18% 78%, rgba(0,155,222,0.18) 0%, rgba(0,155,222,0) 72%);
+    filter: blur(6px);
+    z-index: -1;
+    animation: ai-drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes ai-drift {
+    from { transform: translate3d(-2.5%, -1.5%, 0) scale(1); }
+    to   { transform: translate3d(3%, 2.5%, 0) scale(1.08); }
+  }
+  /* The same measured grid as the rest of the site, at low contrast. */
+  .ai-rnd::before {
+    content: '';
+    position: absolute; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(120% 100% at 50% 0%, #000 35%, transparent 85%);
+    -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 35%, transparent 85%);
+    pointer-events: none;
+  }
+  .ai-rnd-inner { position: relative; }
+  .ai-rnd-head { max-width: 760px; margin-bottom: 64px; }
+  .ai-rnd .eyebrow { color: var(--sky-light); }
+  .ai-rnd .section-title { color: #fff; }
+  .ai-rnd .section-lead { color: rgba(255,255,255,0.74); }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .ai-card {
+    position: relative;
+    padding: 34px 30px 32px;
+    border-radius: 14px;
+    background: linear-gradient(170deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.028) 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+    transition: transform .5s cubic-bezier(.22,.61,.36,1),
+                border-color .5s ease,
+                background .5s ease;
+  }
+  /* A rule that draws itself across the card on hover. */
+  .ai-card-rule {
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--sky) 0%, #4fc3f7 55%, rgba(79,195,247,0) 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .ai-card:hover,
+  .ai-card:focus-within {
+    transform: translateY(-6px);
+    border-color: rgba(120,190,245,0.42);
+    background: linear-gradient(170deg, rgba(255,255,255,0.105) 0%, rgba(255,255,255,0.04) 100%);
+  }
+  .ai-card:hover .ai-card-rule,
+  .ai-card:focus-within .ai-card-rule { transform: scaleX(1); }
+
+  .ai-card-idx {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(255,255,255,0.20);
+    margin-bottom: 18px;
+    transition: color .5s ease;
+  }
+  .ai-card:hover .ai-card-idx { color: rgba(140,205,250,0.62); }
+  .ai-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .ai-card p {
+    font-size: 0.92rem;
+    line-height: 1.72;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+  }
+  .ai-card em { font-style: italic; color: rgba(255,255,255,0.88); }
+
+  .ai-rnd-note {
+    margin-top: 44px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.56);
+    max-width: 640px;
+  }
+
+  @media (max-width: 1024px) {
+    .ai-grid { grid-template-columns: 1fr; gap: 16px; }
+    .ai-rnd { padding: 84px 5%; }
+    .ai-rnd-head { margin-bottom: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-rnd-glow { animation: none; }
+    .ai-card, .ai-card-rule, .ai-card-idx { transition: none; }
+    .ai-card-rule { transform: scaleX(1); }
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Melitrix, Inc.",
@@ -349,7 +502,7 @@
 "logo":"https://melitrix.net/assets/melitrix-wordmark.png?v=9940b489",
 "image":"https://melitrix.net/assets/og-image.png?v=bfb0b735",
 "email":"info@melitrix.net","foundingDate":"2026",
-"description":"Specialty pharmaceutical company and development partner, building its own specialty, generic and consumer health portfolio and partnering with companies to develop, manufacture and launch across Europe, India and emerging markets.",
+"description":"Specialty pharmaceutical company and development partner, building its own specialty, generic and consumer health portfolio and partnering with companies to develop and manufacture across Europe and India, with AI-assisted formulation research.",
 "address":{"@type":"PostalAddress","streetAddress":"361 Newbury Street, 4th Floor, Suite 460","addressLocality":"Boston","addressRegion":"MA","postalCode":"02115","addressCountry":"US"},
 "contactPoint":{"@type":"ContactPoint","contactType":"Business development","email":"info@melitrix.net","availableLanguage":"English"},
 "areaServed":["US","EU","IN"],
@@ -380,7 +533,7 @@
     <div class="home-hero-inner">
       <div class="eyebrow reveal">Specialty Pharmaceuticals</div>
       <h1 class="reveal reveal-delay-1">Our own medicines. And the platform others build on.</h1>
-      <p class="home-hero-sub reveal reveal-delay-2">Melitrix develops specialty pharmaceuticals, generics and consumer health products under its own name, and partners with companies that need a route into Europe, India and emerging markets, from development through manufacture to launch.</p>
+      <p class="home-hero-sub reveal reveal-delay-2">Melitrix develops specialty pharmaceuticals, generics and consumer health products under its own name. Melitrix India is our research and formulation arm, and we work with European and Indian manufacturing partners to take a programme from formulation through to manufacture.</p>
       <div class="home-hero-actions reveal reveal-delay-3">
         <a href="asset-classes.html" class="btn btn-primary">Explore the Platform</a>
         <a href="contact.html" class="btn btn-outline">Start a Conversation</a>
@@ -422,24 +575,65 @@
     </div>
     <div class="pillars">
       <div class="pillar reveal">
-        <div class="pillar-num">01</div>
+        <div class="pillar-num" aria-hidden="true">01</div>
         <h3>Our Portfolio</h3>
         <p>Specialty pharmaceutical programs on the 505(b)(2) pathway, a generic pipeline of sterile injectables, liquids, and oral solids, and a consumer health range of color cosmetics and nutraceuticals.</p>
         <a href="asset-classes.html#specialty" class="pillar-link">See the platform</a>
       </div>
       <div class="pillar reveal reveal-delay-1">
-        <div class="pillar-num">02</div>
+        <div class="pillar-num" aria-hidden="true">02</div>
         <h3>Development &amp; Consulting</h3>
         <p>Regulatory strategy, formulation development, and market-access support for companies moving a product toward approval, or into a new territory, without building the function in-house.</p>
         <a href="asset-classes.html#consulting" class="pillar-link">Development services</a>
       </div>
       <div class="pillar reveal reveal-delay-2">
-        <div class="pillar-num">03</div>
+        <div class="pillar-num" aria-hidden="true">03</div>
         <h3>CDMO &amp; Manufacturing</h3>
-        <p>Access to dedicated European capacity for sterile injectables and liquids, plus a vetted network of manufacturing and distribution partners across Europe, India, and emerging markets.</p>
+        <p>Access to dedicated European capacity for sterile injectables and liquids, plus a vetted network of manufacturing partners across Europe and India.</p>
         <a href="asset-classes.html#cdmo" class="pillar-link">Manufacturing access</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- AI-ASSISTED R&D -->
+<section class="ai-rnd" data-screen-label="Home / AI-assisted R&amp;D">
+  <div class="ai-rnd-glow" aria-hidden="true"></div>
+  <div class="container ai-rnd-inner">
+
+    <div class="ai-rnd-head">
+      <div class="eyebrow reveal">New-generation R&amp;D</div>
+      <h2 class="section-title reveal reveal-delay-1">We build the tools we develop with</h2>
+      <p class="section-lead reveal reveal-delay-2">Melitrix India is our research backbone. Alongside it we are building our own AI-assisted formulation technology: proprietary systems that read the published record on a molecule and help our formulators decide what is worth taking into the lab, and what has already been tried.</p>
+    </div>
+
+    <div class="ai-grid">
+
+      <article class="ai-card reveal">
+        <div class="ai-card-rule" aria-hidden="true"></div>
+        <div class="ai-card-idx" aria-hidden="true">01</div>
+        <h3>Evidence before intuition</h3>
+        <p>Our systems read approved labels, published pharmacokinetics and the record of trials that stopped. A programme begins from what is already known, not from a blank page, so we spend laboratory time on the questions that are still open.</p>
+      </article>
+
+      <article class="ai-card reveal reveal-delay-1">
+        <div class="ai-card-rule" aria-hidden="true"></div>
+        <div class="ai-card-idx" aria-hidden="true">02</div>
+        <h3>Built to say when it cannot tell</h3>
+        <p>The technology reports what the evidence will not support instead of producing a confident answer from thin data. In development, a wrong yes is far more expensive than an honest <em>we cannot judge</em>, and it is found far later.</p>
+      </article>
+
+      <article class="ai-card reveal reveal-delay-2">
+        <div class="ai-card-rule" aria-hidden="true"></div>
+        <div class="ai-card-idx" aria-hidden="true">03</div>
+        <h3>Pointed at the under-served</h3>
+        <p>We are directing it at conditions that commonly go undiagnosed, and at the burden caused by other diseases and their treatments, where reformulating a known molecule can reach patients years sooner than new chemical matter.</p>
+      </article>
+
+    </div>
+
+    <p class="ai-rnd-note reveal reveal-delay-2">The technology is developed in-house and held as proprietary intellectual property. We describe what it does, not how it works.</p>
+
   </div>
 </section>
 
@@ -465,7 +659,7 @@
       </div>
       <div class="metric reveal reveal-delay-3">
         <div class="metric-value">EU &middot; IN</div>
-        <div class="metric-label">An integrated manufacturing, development, and distribution network across Europe, India, and emerging markets</div>
+        <div class="metric-label">An integrated research, formulation and manufacturing network across Europe and India</div>
       </div>
     </div>
     <p class="metrics-note reveal"></p>
@@ -488,7 +682,7 @@
         </div>
         <div class="why-item reveal reveal-delay-1">
           <h3>Global from day one</h3>
-          <p>Our manufacturing and R&amp;D partners are established operators in Europe and India, with distribution reach into EMEA and emerging markets.</p>
+          <p>Our research and manufacturing partners are established operators in Europe and India. Melitrix India is our own R&amp;D arm.</p>
         </div>
         <div class="why-item reveal reveal-delay-2">
           <h3>Regulatory literacy</h3>
@@ -521,7 +715,7 @@
 
 <script type="application/json" id="molecule-data">{"paracetamol":{"name":"Paracetamol","class":"Consumer health","formula":"C8H9NO2","cid":1983,"atoms":[[4.153,0.598,0.001,"O"],[-2.298,1.55,-0.002,"O"],[-1.269,-0.571,-0.0,"N"],[0.095,-0.277,-0.0,"C"],[0.523,1.051,-0.0,"C"],[1.032,-1.311,-0.001,"C"],[1.886,1.345,-0.0,"C"],[2.395,-1.017,-0.001,"C"],[2.822,0.311,-0.0,"C"],[-2.346,0.324,0.001,"C"],[-3.672,-0.396,0.001,"C"],[-0.142,1.904,0.001,"H"],[0.713,-2.35,-0.001,"H"],[-1.499,-1.563,-0.0,"H"],[2.207,2.383,0.001,"H"],[3.12,-1.827,-0.001,"H"],[-3.764,-1.0,-0.906,"H"],[-4.488,0.33,0.029,"H"],[-3.743,-1.043,0.88,"H"],[4.267,1.564,0.002,"H"]],"bonds":[[0,8,1],[0,19,1],[1,9,2],[2,3,1],[2,9,1],[2,13,1],[3,4,2],[3,5,1],[4,6,1],[4,11,1],[5,7,2],[5,12,1],[6,8,2],[6,14,1],[7,8,1],[7,15,1],[9,10,1],[10,16,1],[10,17,1],[10,18,1]]},"metformin":{"name":"Metformin","class":"Generics","formula":"C4H11N5","cid":4091,"atoms":[[-1.268,-0.094,-0.288,"N"],[0.965,0.481,-1.028,"N"],[-0.412,2.14,-0.371,"N"],[3.149,-0.182,-0.545,"N"],[1.768,0.236,1.226,"N"],[-1.05,-1.518,-0.517,"C"],[-2.532,0.271,0.342,"C"],[-0.278,0.859,-0.554,"C"],[1.89,0.2,-0.146,"C"],[-0.439,-1.688,-1.41,"H"],[-1.995,-2.048,-0.676,"H"],[-0.544,-1.963,0.345,"H"],[-3.158,-0.604,0.548,"H"],[-3.101,0.94,-0.311,"H"],[-2.35,0.774,1.298,"H"],[-1.347,2.356,-0.017,"H"],[3.874,-0.403,0.128,"H"],[3.387,-0.253,-1.528,"H"],[0.9,0.497,1.68,"H"],[2.549,-0.002,1.828,"H"]],"bonds":[[0,5,1],[0,6,1],[0,7,1],[1,7,1],[1,8,2],[2,7,2],[2,15,1],[3,8,1],[3,16,1],[3,17,1],[4,8,1],[4,18,1],[4,19,1],[5,9,1],[5,10,1],[5,11,1],[6,12,1],[6,13,1],[6,14,1]]},"omeprazole":{"name":"Omeprazole","class":"Specialty pharmaceuticals","formula":"C17H19N3O3S","cid":4594,"atoms":[[-0.061,0.886,-0.856,"S"],[5.339,-1.063,-0.915,"O"],[0.066,2.389,-0.699,"O"],[-7.516,0.051,0.186,"O"],[-2.843,1.141,-0.79,"N"],[-2.053,-0.694,0.184,"N"],[2.735,1.502,1.068,"N"],[0.828,0.128,0.534,"C"],[2.306,0.382,0.452,"C"],[3.123,-0.505,-0.221,"C"],[-1.738,0.407,-0.461,"C"],[-3.945,0.47,-0.326,"C"],[4.484,-0.222,-0.266,"C"],[-3.426,-0.672,0.278,"C"],[4.971,0.922,0.356,"C"],[2.576,-1.727,-0.88,"C"],[-5.31,0.755,-0.381,"C"],[4.063,1.744,1.004,"C"],[-4.306,-1.595,0.867,"C"],[-6.172,-0.175,0.21,"C"],[-5.681,-1.33,0.824,"C"],[6.419,1.269,0.337,"C"],[5.916,-2.118,-0.149,"C"],[-7.959,1.246,-0.454,"C"],[0.597,-0.94,0.582,"H"],[0.436,0.573,1.456,"H"],[-2.849,2.023,-1.285,"H"],[1.707,-1.492,-1.501,"H"],[3.296,-2.201,-1.554,"H"],[2.294,-2.47,-0.126,"H"],[-5.626,1.667,-0.871,"H"],[4.38,2.651,1.51,"H"],[-3.934,-2.495,1.346,"H"],[-6.37,-2.039,1.277,"H"],[6.577,2.331,0.555,"H"],[6.96,0.685,1.088,"H"],[6.858,1.081,-0.648,"H"],[6.548,-2.715,-0.812,"H"],[5.139,-2.766,0.268,"H"],[6.538,-1.718,0.657,"H"],[-7.591,2.14,0.061,"H"],[-9.052,1.265,-0.38,"H"],[-7.712,1.247,-1.521,"H"]],"bonds":[[0,2,2],[0,7,1],[0,10,1],[1,12,1],[1,22,1],[3,19,1],[3,23,1],[4,10,1],[4,11,1],[4,26,1],[5,10,2],[5,13,1],[6,8,2],[6,17,1],[7,8,1],[7,24,1],[7,25,1],[8,9,1],[9,12,2],[9,15,1],[11,13,2],[11,16,1],[12,14,1],[13,18,1],[14,17,2],[14,21,1],[15,27,1],[15,28,1],[15,29,1],[16,19,2],[16,30,1],[17,31,1],[18,20,2],[18,32,1],[19,20,1],[20,33,1],[21,34,1],[21,35,1],[21,36,1],[22,37,1],[22,38,1],[22,39,1],[23,40,1],[23,41,1],[23,42,1]]}}</script>
 <script src="assets/molecule.js?v=00b14994" defer></script>
-<script src="assets/chrome.js?v=1516fb7b"></script>
+<script src="assets/chrome.js?v=8b19e54f"></script>
 <script src="assets/shared.js?v=8a0a67ba"></script>
 <script>
   MelitrixChrome.mount('home');
