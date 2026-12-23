@@ -1,3 +1,13 @@
+/* Fonts are served from this site, not Google's CDN, so that loading a page
+   discloses no visitor IP address to a third party. Both faces are SIL Open
+   Font License 1.1, which permits this. See assets/fonts/LICENSE.txt. */
+@font-face{font-family:'DM Sans';src:url('fonts/dm-sans.woff2') format('woff2');
+  font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/dm-sans-italic.woff2') format('woff2');
+  font-weight:100 1000;font-style:italic;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/playfair-display.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap}
+
 /* ═══════════════════════════════════════════════
    MELITRIX, Shared stylesheet
    Pfizer-inspired: navy/sky, clean, science-forward

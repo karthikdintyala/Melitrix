@@ -1,0 +1,9 @@
+DM Sans and Playfair Display are licensed under the SIL Open Font License 1.1,
+which expressly permits self-hosting and redistribution.
+
+  DM Sans           https://fonts.google.com/specimen/DM+Sans
+  Playfair Display  https://fonts.google.com/specimen/Playfair+Display
+
+They are served from melitrix.net rather than from Google's CDN so that no
+visitor's IP address is disclosed to a third party when a page loads. See the
+privacy policy at /privacy.html.

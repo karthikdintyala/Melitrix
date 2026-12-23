@@ -127,6 +127,13 @@
         </ul>
       </div>
       <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
         <div class="footer-col-title">Get in Touch</div>
         <ul class="footer-links">
           <li><a href="mailto:info@melitrix.net">info@melitrix.net</a></li>
@@ -136,7 +143,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; ${new Date().getFullYear()} Melitrix. All rights reserved.</span>
-      <span>Information on this site is provided for general purposes and does not constitute an offer of any product or security.</span>
+      <span>Information on this site is general, is not medical advice, and is not an offer of any product or security. See the <a href="terms.html">Terms of Use</a>.</span>
     </div>`;
   }
 
