@@ -381,6 +381,15 @@
   @media (max-width: 600px) {
     .reg-grid { grid-template-columns: 1fr; }
   }
+
+  /* Illustrative scientific figures inside the capability panels. They show
+     the idea each capability turns on, not a Melitrix facility or product. */
+  .panel-figure {
+    position: relative; z-index: 2;
+    width: 100%; margin: auto 0;
+    padding: 4px 0;
+  }
+  .panel-figure svg { width: 100%; height: auto; display: block; }
 </style>
 </head>
 <body>
@@ -444,6 +453,27 @@
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
       <span class="panel-index" aria-hidden="true">01</span>
+        <div class="panel-figure" role="img" aria-label="Illustrative plasma concentration curves comparing a conventional form with a reformulated one held longer within the therapeutic range.">
+          <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sp-band" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#4fc3f7" stop-opacity="0.03"/>
+              </linearGradient>
+            </defs>
+            <rect x="34" y="52" width="268" height="54" fill="url(#sp-band)"/>
+            <line x1="34" y1="52" x2="302" y2="52" stroke="#4fc3f7" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="34" y1="106" x2="302" y2="106" stroke="#4fc3f7" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="34" y1="18" x2="34" y2="150" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1"/>
+            <line x1="34" y1="150" x2="302" y2="150" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1"/>
+            <path d="M34 150 C 58 150, 66 24, 92 24 C 118 24, 128 142, 170 149 L 302 150"
+                  stroke="#ffffff" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34 150 C 70 150, 78 66, 120 64 C 180 61, 210 72, 246 96 C 272 113, 288 138, 302 149"
+                  stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="34" y="168" fill="#ffffff" fill-opacity="0.44" font-size="8.5" font-family="DM Sans, sans-serif" letter-spacing="1.3">TIME</text>
+            <text x="302" y="168" text-anchor="end" fill="#4fc3f7" fill-opacity="0.85" font-size="8.5" font-family="DM Sans, sans-serif" letter-spacing="1.3">REFORMULATED</text>
+          </svg>
+        </div>
       <div class="panel-caption">
         <div class="media-badge-tag">Lead program</div>
         <div class="media-badge-text">MT-01, a topical combination cream for atopic dermatitis, in stability studies.</div>
@@ -484,6 +514,24 @@
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
       <span class="panel-index" aria-hidden="true">02</span>
+        <div class="panel-figure" role="img" aria-label="Illustrative bioequivalence plot: confidence intervals for AUC and Cmax falling inside the eighty to one hundred and twenty five per cent acceptance range.">
+          <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="92" y="22" width="150" height="128" fill="#4fc3f7" fill-opacity="0.09"/>
+            <line x1="92" y1="22" x2="92" y2="150" stroke="#4fc3f7" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="242" y1="22" x2="242" y2="150" stroke="#4fc3f7" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="167" y1="22" x2="167" y2="150" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1"/>
+            <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round">
+              <line x1="132" y1="56" x2="206" y2="56"/><line x1="132" y1="50" x2="132" y2="62"/><line x1="206" y1="50" x2="206" y2="62"/>
+              <line x1="146" y1="98" x2="224" y2="98"/><line x1="146" y1="92" x2="146" y2="104"/><line x1="224" y1="92" x2="224" y2="104"/>
+            </g>
+            <circle cx="169" cy="56" r="3.6" fill="#4fc3f7"/>
+            <circle cx="185" cy="98" r="3.6" fill="#4fc3f7"/>
+            <text x="22" y="60" fill="#ffffff" fill-opacity="0.56" font-size="9" font-family="DM Sans, sans-serif">AUC</text>
+            <text x="22" y="102" fill="#ffffff" fill-opacity="0.56" font-size="9" font-family="DM Sans, sans-serif">Cmax</text>
+            <text x="92" y="168" text-anchor="middle" fill="#4fc3f7" fill-opacity="0.8" font-size="8.5" font-family="DM Sans, sans-serif" letter-spacing="1">80%</text>
+            <text x="242" y="168" text-anchor="middle" fill="#4fc3f7" fill-opacity="0.8" font-size="8.5" font-family="DM Sans, sans-serif" letter-spacing="1">125%</text>
+          </svg>
+        </div>
       <div class="panel-caption">
         <div class="media-badge-tag">Manufacturing</div>
         <div class="media-badge-text">Dedicated European capacity for sterile injectables and liquids.</div>
@@ -513,6 +561,25 @@
     </div>
     <div class="asset-block-media reveal reveal-delay-1">
       <span class="panel-index" aria-hidden="true">03</span>
+        <div class="panel-figure" role="img" aria-label="Illustrative development sequence: regulatory strategy, formulation, stability, submission.">
+          <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="34" y1="86" x2="286" y2="86" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+            <line x1="34" y1="86" x2="118" y2="86" stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/>
+            <g>
+              <circle cx="34" cy="86" r="8" fill="#0a2540" stroke="#4fc3f7" stroke-width="2"/>
+              <circle cx="118" cy="86" r="8" fill="#4fc3f7"/>
+              <circle cx="202" cy="86" r="8" fill="#0a2540" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5"/>
+              <circle cx="286" cy="86" r="8" fill="#0a2540" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5"/>
+            </g>
+            <g font-size="8" font-family="DM Sans, sans-serif" letter-spacing="1.1" text-anchor="middle">
+              <text x="34"  y="116" fill="#4fc3f7" fill-opacity="0.9">STRATEGY</text>
+              <text x="118" y="116" fill="#4fc3f7" fill-opacity="0.9">FORMULATE</text>
+              <text x="202" y="116" fill="#ffffff" fill-opacity="0.42">STABILITY</text>
+              <text x="286" y="116" fill="#ffffff" fill-opacity="0.42">SUBMIT</text>
+            </g>
+            <text x="34" y="52" fill="#ffffff" fill-opacity="0.5" font-size="9" font-family="DM Sans, sans-serif">Pathway decided first</text>
+          </svg>
+        </div>
       <div class="panel-caption">
         <div class="media-badge-tag">For partners</div>
         <div class="media-badge-text">Regulatory, formulation, and market-access support, on demand.</div>
