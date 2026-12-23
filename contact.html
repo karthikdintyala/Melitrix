@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Melitrix, Contact</title>
@@ -18,6 +19,8 @@
 <meta property="og:url" content="https://melitrix.net/contact.html">
 <meta property="og:image" content="https://melitrix.net/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css?v=5">
 <style>
   .contact-section { padding: 100px 5%; background: white; }
@@ -99,11 +102,40 @@
     .contact-grid { grid-template-columns: 1fr; gap: 44px; }
     .reasons-card { padding: 32px 28px; }
   }
+  .mail-fallback {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-top: 16px;
+  }
+  .copy-mail {
+    font: inherit; font-size: 0.84rem; font-weight: 500;
+    padding: 9px 16px; min-height: 40px; border-radius: 8px;
+    border: 1px solid var(--border); background: #fff; color: var(--navy);
+    cursor: pointer; transition: border-color 0.18s ease, color 0.18s ease;
+  }
+  .copy-mail:hover { border-color: var(--blue); color: var(--blue); }
+  .copy-mail.done { border-color: var(--blue); color: var(--blue); }
+  .mail-fallback-note {
+    font-size: 0.78rem; color: var(--slate); flex: 1 1 240px; line-height: 1.5;
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div id="site-nav"></div>
+<noscript>
+  <div class="noscript-chrome">
+    <a href="index.html"><strong>Melitrix</strong></a>
+    <a href="asset-classes.html">Platform</a>
+    <a href="asset-classes.html#pipeline">Pipeline</a>
+    <a href="about.html">About</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact</a>
+    <a href="mailto:info@melitrix.net">info@melitrix.net</a>
+  </div>
+</noscript>
+
+<main id="main">
 
 <header class="page-header" data-screen-label="Contact / Header">
   <div class="container">
@@ -148,15 +180,41 @@
         <li><span><strong>Licensing &amp; co-development</strong>, in-licensing or out-licensing a program or product.</span></li>
         <li><span><strong>Distribution</strong>, taking our pipeline or consumer health range into a new territory.</span></li>
       </ul>
-      <a href="mailto:info@melitrix.net?subject=Inquiry%20via%20melitrix.net" class="btn btn-primary reasons-cta">Email info@melitrix.net &rarr;</a>
+      <a href="mailto:info@melitrix.net?subject=Inquiry%20via%20melitrix.net&amp;body=Company%3A%0D%0A%0D%0AWhat%20we%27re%20working%20on%3A%0D%0A%0D%0AProduct%20or%20dose%20form%3A%0D%0A%0D%0AMarket%20or%20territory%3A%0D%0A%0D%0AStage%3A%0D%0A%0D%0A" class="btn btn-primary reasons-cta">Email info@melitrix.net</a>
+      <div class="mail-fallback">
+        <button type="button" class="copy-mail" data-copy="info@melitrix.net">Copy address</button>
+        <span class="mail-fallback-note">Nothing happened? Some browsers cannot open a mail app. Copy the address and write to us from wherever you read mail.</span>
+      </div>
     </div>
 
   </div>
 </section>
 
+</main>
+
 <footer class="site-footer" id="site-footer"></footer>
 <div id="site-tweaks"></div>
 
+<script>
+// The whole funnel is a mailto:, which fails silently on desktop webmail when
+// no protocol handler is registered. This gives the visitor a way through.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.copy-mail') : null;
+  if (!b) return;
+  var addr = b.getAttribute('data-copy');
+  function done() {
+    var old = b.textContent;
+    b.textContent = 'Copied';
+    b.classList.add('done');
+    setTimeout(function () { b.textContent = old; b.classList.remove('done'); }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(addr).then(done, function () { window.prompt('Copy this address', addr); });
+  } else {
+    window.prompt('Copy this address', addr);
+  }
+});
+</script>
 <script src="assets/chrome.js"></script>
 <script src="assets/shared.js"></script>
 <script>MelitrixChrome.mount('contact');</script>

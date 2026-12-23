@@ -26,10 +26,14 @@
   --paper: #fafcff;
   --slate: #4a5a6e;
   --slate-dark: #2b3a4f;
-  --light-slate: #7a8999;
+  --light-slate: #5f6d7e;
   --border: #dce8f5;
   --border-soft: #edf3fa;
   --gold: #c9a84c;
+  /* Accessible text blue. --sky (#009bde) is 3.11:1 on white and fails AA;
+     this is 5.05:1 on white, 4.92 on paper, 4.52 on ice. Keep --sky for
+     dots, rules and fills, where contrast rules do not bite. */
+  --sky-text: #0076a8;
   --green: #4ade80;
 
   --shadow-sm: 0 2px 8px rgba(10,37,64,0.06);
@@ -170,6 +174,7 @@ nav.main-nav {
   transform: rotate(45deg) translateY(-2px);
   transition: transform 0.2s;
 }
+.nav-menu > li:focus-within .chev,
 .nav-menu > li:hover .chev { transform: rotate(225deg) translateY(-2px); }
 
 .mega {
@@ -189,6 +194,7 @@ nav.main-nav {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 28px 36px;
 }
+.nav-menu > li:focus-within .mega,
 .nav-menu > li:hover .mega {
   opacity: 1;
   visibility: visible;
@@ -333,7 +339,7 @@ section { padding: 100px 5%; }
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sky);
+  color: var(--sky-text);
   margin-bottom: 14px;
   display: inline-flex; align-items: center; gap: 10px;
   flex-wrap: wrap;
@@ -455,7 +461,7 @@ footer.site-footer {
 }
 .footer-inner {
   max-width: 1240px; margin: 0 auto;
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  display: grid; grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr));
   gap: 60px;
   padding-bottom: 48px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -468,11 +474,11 @@ footer.site-footer {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.6);
   margin-bottom: 20px;
 }
-.footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.footer-links a {
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.footer-links a { display: inline-block; padding: 7px 0;
   text-decoration: none;
   font-size: 0.86rem;
   color: rgba(255,255,255,0.55);
@@ -514,12 +520,21 @@ footer.site-footer {
 /* ══════════════════════════════════════════════
    SCROLL REVEAL
    ══════════════════════════════════════════════ */
+/* Visible by default. The entrance animation is an enhancement, applied only
+   once the document announces that scripting is alive (the .js class is set by
+   an inline script in <head>). Previously .reveal started at opacity 0
+   unconditionally, so a failed or blocked script left the whole site blank. */
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition: opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -608,3 +623,55 @@ footer.site-footer {
   color: white;
   border-color: var(--blue);
 }
+
+
+/* Someone who has asked their operating system to reduce motion gets the
+   content, not the choreography. Verified absent before this: 28 animated
+   elements on the homepage still moved under forced reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal,
+  .js .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .dot-live { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A designed focus ring. The browser default survived, but a blue ring on a
+   blue button is hard to see. */
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.cta-band :focus-visible,
+.site-footer :focus-visible,
+.nav-cta:focus-visible { outline-color: #ffffff; }
+
+/* Skip link: 10 tab stops stood between the keyboard and the first CTA. */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 2000;
+  background: var(--navy); color: #fff; padding: 12px 18px;
+  border-radius: 0 0 8px 8px; font-weight: 600; text-decoration: none;
+  transition: top 0.18s ease;
+}
+.skip-link:focus { top: 0; }
+
+
+/* Shown only when scripting is unavailable, because the nav and footer are
+   injected by chrome.js and the email address lives in that footer. */
+.noscript-chrome {
+  display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+  padding: 16px 5%; background: var(--navy); color: #fff;
+  font-size: 0.92rem;
+}
+.noscript-chrome a { color: #fff; text-decoration: none; padding: 6px 0; }
+.noscript-chrome a:hover, .noscript-chrome a:focus-visible { text-decoration: underline; }
