@@ -72,7 +72,7 @@
     </div>
     <nav class="main-nav">
       <a href="index.html" class="nav-logo" aria-label="Melitrix, home">
-        <img src="assets/melitrix-wordmark.png" alt="Melitrix" class="nav-logo-img">
+        <img src="assets/melitrix-wordmark.png?v=9940b489" alt="Melitrix" class="nav-logo-img">
       </a>
       <ul class="nav-menu">
         ${desktopItems}
@@ -101,7 +101,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo" aria-label="Melitrix, home">
-          <img src="assets/melitrix-wordmark.png" alt="Melitrix" class="footer-logo-img">
+          <img src="assets/melitrix-wordmark.png?v=9940b489" alt="Melitrix" class="footer-logo-img">
         </a>
         <p>A specialty pharmaceutical company and development partner, building its own innovation and generic portfolio and helping others develop, manufacture, and launch across new markets.</p>
         <div class="footer-badge">
@@ -136,7 +136,7 @@
         <div class="footer-col-title">Get in Touch</div>
         <ul class="footer-links">
           <li><a href="mailto:info@melitrix.net">info@melitrix.net</a></li>
-          <li class="footer-addr">361 Newbury Street, 5th Floor<br>Boston, MA 02115</li>
+          <li class="footer-addr">361 Newbury Street, 4th Floor, Suite 460<br>Boston, MA 02115</li>
         </ul>
       </div>
     </div>
