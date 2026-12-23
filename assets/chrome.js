@@ -7,7 +7,6 @@
   const PLATFORM_LINKS = [
     { href: 'asset-classes.html#specialty', title: 'Specialty Pharmaceuticals', desc: 'Innovation programs and 505(b)(2) development' },
     { href: 'asset-classes.html#generics', title: 'Generics', desc: 'Sterile injectables, liquids, and oral solids' },
-    { href: 'asset-classes.html#consumer-health', title: 'Consumer Health', desc: 'Color cosmetics and nutraceuticals' },
     { href: 'asset-classes.html#consulting', title: 'Development & Consulting', desc: 'Regulatory, formulation, and market access' },
     { href: 'asset-classes.html#cdmo', title: 'CDMO & Manufacturing', desc: 'European capacity and a global partner network' },
   ];
