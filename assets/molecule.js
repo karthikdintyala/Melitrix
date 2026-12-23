@@ -75,7 +75,7 @@
     var z1 = x * sy + z * cy;
     var y1 = y * cx - z1 * sx;
     var z2 = y * sx + z1 * cx;
-    var scale = Math.min(this.w, this.h) / (this.span * 2.25);
+    var scale = Math.min(this.w, this.h) / (this.span * 1.85);
     var depth = 1 + z2 / (this.span * 7);          // gentle perspective
     return {
       x: this.w / 2 + x1 * scale * depth,
@@ -164,15 +164,42 @@
     var self = this;
     var last = null;
 
+    var touchStart = null;
+    var claimed = false;      // has this gesture been taken over for rotation?
+
     function down(e) {
       self.dragging = true;
       self.canvas.classList.add('grabbing');
       last = point(e);
-      e.preventDefault();
+      if (e.touches) {
+        // On a touch screen the page must keep scrolling until we are sure the
+        // person meant to turn the model. Claiming the gesture on contact
+        // traps vertical scrolling on the largest element of the first screen.
+        touchStart = last;
+        claimed = false;
+      } else {
+        e.preventDefault();   // mouse: safe to claim at once
+      }
     }
+
     function move(e) {
       if (!self.dragging) return;
       var p = point(e);
+
+      if (e.touches && !claimed) {
+        if (!touchStart) { touchStart = p; last = p; return; }
+        var dx = Math.abs(p.x - touchStart.x);
+        var dy = Math.abs(p.y - touchStart.y);
+        if (dy > dx && dy > 6) {      // a scroll: let go of it entirely
+          self.dragging = false;
+          self.canvas.classList.remove('grabbing');
+          last = null; touchStart = null;
+          return;
+        }
+        if (dx > 6 && dx > dy) { claimed = true; }
+        else { last = p; return; }    // still ambiguous, do not preventDefault
+      }
+
       if (last) {
         self.rotY += (p.x - last.x) * 0.0095;
         self.rotX += (p.y - last.y) * 0.0095;
@@ -180,12 +207,12 @@
         self.velocity = (p.x - last.x) * 0.0009;
       }
       last = p;
-      e.preventDefault();
+      if (!e.touches || claimed) e.preventDefault();
     }
     function up() {
       self.dragging = false;
       self.canvas.classList.remove('grabbing');
-      last = null;
+      last = null; touchStart = null; claimed = false;
     }
     function point(e) {
       var t = e.touches ? e.touches[0] : e;
@@ -253,7 +280,10 @@
       var m = sets[key];
       viewer.setData(m);
       if (nameEl) nameEl.textContent = m.name;
-      if (metaEl) metaEl.textContent = m.formula + ' · ' + m['class'];
+      // Formula only. Naming an asset class next to a published molecule
+      // implied a product claim, and omeprazole is an off-patent OTC drug,
+      // not a specialty pharmaceutical.
+      if (metaEl) metaEl.textContent = m.formula;
       var all = host.querySelectorAll('[data-mol]');
       for (var i = 0; i < all.length; i++) {
         all[i].setAttribute('aria-pressed', all[i] === btn ? 'true' : 'false');

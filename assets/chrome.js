@@ -1,5 +1,4 @@
 // ═══════════════════════════════════════════════
-// MELITRIX, Shared chrome (nav + footer + tweaks)
 // Inject by ID: document.getElementById('site-nav') etc.
 // ═══════════════════════════════════════════════
 
@@ -147,20 +146,6 @@
     </div>`;
   }
 
-  function tweaksHTML() {
-    return `
-    <div id="tweaks-panel">
-      <h4>Tweaks</h4>
-      <div class="tweak-group">
-        <div class="tweak-label">Color treatment</div>
-        <div class="tweak-options">
-          <button class="tweak-btn" data-tweak-key="theme" data-tweak-value="default">Default</button>
-          <button class="tweak-btn" data-tweak-key="theme" data-tweak-value="light-blue">Lighter</button>
-          <button class="tweak-btn" data-tweak-key="theme" data-tweak-value="deep-navy">Deeper</button>
-        </div>
-      </div>
-    </div>`;
-  }
 
   function wireMobileMenu() {
     const toggle = document.querySelector('.nav-toggle');
@@ -192,10 +177,8 @@
     mount(activeKey) {
       const nav = document.getElementById('site-nav');
       const footer = document.getElementById('site-footer');
-      const tweaks = document.getElementById('site-tweaks');
       if (nav) nav.innerHTML = navHTML(activeKey);
       if (footer) footer.innerHTML = footerHTML();
-      if (tweaks) tweaks.innerHTML = tweaksHTML();
       wireMobileMenu();
     },
   };

@@ -42,20 +42,8 @@
 }
 
 /* ── Color treatment: LIGHTER Pfizer blue ── */
-body[data-theme="light-blue"] {
-  --navy: #004b93;
-  --navy-deep: #003d7a;
-  --blue: #0071ce;
-  --sky: #2aa3e3;
-}
 
 /* ── Color treatment: DEEPER navy ── */
-body[data-theme="deep-navy"] {
-  --navy: #001a4d;
-  --navy-deep: #000d2e;
-  --blue: #003d82;
-  --sky: #0085c8;
-}
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
@@ -206,7 +194,7 @@ nav.main-nav {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--sky);
+  color: var(--sky-text);
   margin-bottom: 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border-soft);
@@ -392,7 +380,7 @@ section { padding: 100px 5%; }
 .btn-outline:hover { background: var(--blue); color: white; transform: translateY(-1px); }
 .btn-white { background: white; color: var(--navy); border-color: white; }
 .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
-.btn-ghost { background: transparent; color: white; border-color: rgba(255,255,255,0.5); }
+.btn-ghost { background: transparent; color: white; border-color: #ffffff; }
 .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.08); }
 
 /* Page header (inner pages) */
@@ -565,65 +553,6 @@ footer.site-footer {
 /* ══════════════════════════════════════════════
    TWEAKS PANEL
    ══════════════════════════════════════════════ */
-#tweaks-panel {
-  position: fixed;
-  right: 20px; bottom: 20px;
-  z-index: 999;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-lg);
-  padding: 20px;
-  width: 280px;
-  display: none;
-  font-family: 'DM Sans', sans-serif;
-}
-#tweaks-panel.open { display: block; }
-#tweaks-panel h4 {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 14px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.tweak-group { margin-bottom: 18px; }
-.tweak-group:last-child { margin-bottom: 0; }
-.tweak-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--slate);
-  margin-bottom: 8px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.tweak-options {
-  display: flex; gap: 6px; flex-wrap: wrap;
-}
-.tweak-btn {
-  flex: 1;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--slate);
-  cursor: pointer;
-  transition: all 0.15s;
-  font-family: inherit;
-  text-align: center;
-  min-width: 0;
-}
-.tweak-btn:hover { border-color: var(--blue); color: var(--blue); }
-.tweak-btn.active {
-  background: var(--blue);
-  color: white;
-  border-color: var(--blue);
-}
-
 
 /* Someone who has asked their operating system to reduce motion gets the
    content, not the choreography. Verified absent before this: 28 animated
@@ -652,7 +581,7 @@ footer.site-footer {
   outline-offset: 3px;
   border-radius: 4px;
 }
-.cta-band :focus-visible,
+.home-cta :focus-visible,
 .site-footer :focus-visible,
 .nav-cta:focus-visible { outline-color: #ffffff; }
 
@@ -665,7 +594,6 @@ footer.site-footer {
 }
 .skip-link:focus { top: 0; }
 
-
 /* Shown only when scripting is unavailable, because the nav and footer are
    injected by chrome.js and the email address lives in that footer. */
 .noscript-chrome {
@@ -675,3 +603,13 @@ footer.site-footer {
 }
 .noscript-chrome a { color: #fff; text-decoration: none; padding: 6px 0; }
 .noscript-chrome a:hover, .noscript-chrome a:focus-visible { text-decoration: underline; }
+
+/* The bottom bar sits on --navy-deep, where the global link blue measures
+   2.43:1. This is 7.58:1. */
+.footer-bottom a { color: #7fb3e8; }
+
+/* 1025-1240px squeezed the five footer tracks to 175px, which wrapped the
+   street address onto three lines. */
+@media (max-width: 1180px) {
+  .footer-inner { grid-template-columns: 1.4fr repeat(2, minmax(0, 1fr)); }
+}
