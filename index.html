@@ -495,6 +495,82 @@
     .ai-card, .ai-card-rule, .ai-card-idx { transition: none; }
     .ai-card-rule { transform: scaleX(1); }
   }
+
+  /* ─── THESIS ─── */
+  .thesis { background: #fff; padding: 112px 5%; }
+  .thesis-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 74px;
+    align-items: start;
+  }
+  .thesis-head { position: sticky; top: 120px; }
+  .thesis-head .section-title { text-wrap: balance; margin-bottom: 18px; }
+
+  .thesis-steps {
+    list-style: none; margin: 0; padding: 0;
+    position: relative;
+  }
+  /* One rule running the length of the sequence, so it reads as a method
+     rather than four unconnected cards. */
+  .thesis-steps::before {
+    content: '';
+    position: absolute; left: 23px; top: 10px; bottom: 10px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--sky) 0%, rgba(0,155,222,0.22) 55%, rgba(0,155,222,0) 100%);
+  }
+  .thesis-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 26px;
+    padding-bottom: 42px;
+  }
+  .thesis-step:last-child { padding-bottom: 0; }
+  .thesis-step-num {
+    position: relative; z-index: 1;
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--sky-text);
+    transition: background .45s ease, color .45s ease,
+                border-color .45s ease, transform .45s cubic-bezier(.22,.61,.36,1);
+  }
+  .thesis-step:hover .thesis-step-num {
+    background: var(--blue); border-color: var(--blue);
+    color: #fff; transform: scale(1.06);
+  }
+  .thesis-step-body h3 {
+    font-size: 1.14rem; font-weight: 700; color: var(--navy);
+    margin: 11px 0 9px; letter-spacing: -0.01em;
+  }
+  .thesis-step-body p {
+    font-size: 0.95rem; line-height: 1.75;
+    color: var(--slate); font-weight: 300;
+    text-wrap: pretty; max-width: 620px;
+  }
+  .thesis-close {
+    grid-column: 2;
+    margin-top: 44px; padding: 22px 26px;
+    border-left: 3px solid var(--sky);
+    background: var(--paper);
+    border-radius: 0 10px 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem; font-style: italic; line-height: 1.6;
+    color: var(--navy); max-width: 620px; text-wrap: pretty;
+  }
+  @media (max-width: 1024px) {
+    .thesis-inner { grid-template-columns: 1fr; gap: 44px; }
+    .thesis-head { position: static; }
+    .thesis-close { grid-column: 1; }
+    .thesis { padding: 84px 5%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thesis-step-num { transition: none; }
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Melitrix, Inc.",
@@ -533,7 +609,7 @@
     <div class="home-hero-inner">
       <div class="eyebrow reveal">Specialty Pharmaceuticals</div>
       <h1 class="reveal reveal-delay-1">Our own medicines. And the platform others build on.</h1>
-      <p class="home-hero-sub reveal reveal-delay-2">Melitrix develops specialty pharmaceuticals, generics and consumer health products under its own name. Melitrix India is our research and formulation arm, and we work with European and Indian manufacturing partners to take a programme from formulation through to manufacture.</p>
+      <p class="home-hero-sub reveal reveal-delay-2">We take molecules whose safety is already established and rebuild the form that failed them: a different delivery, a different combination, a dose that works for the patients the original never reached. Melitrix India is our research arm, and we manufacture through European and Indian partners.</p>
       <div class="home-hero-actions reveal reveal-delay-3">
         <a href="asset-classes.html" class="btn btn-primary">Explore the Platform</a>
         <a href="contact.html" class="btn btn-outline">Start a Conversation</a>
@@ -566,6 +642,57 @@
 </section>
 
 <!-- PILLARS -->
+<!-- THESIS -->
+<section class="thesis" data-screen-label="Home / Our thesis">
+  <div class="container thesis-inner">
+
+    <div class="thesis-head">
+      <div class="eyebrow reveal">Our thesis</div>
+      <h2 class="section-title reveal reveal-delay-1">The medicine often exists already. The form is what failed.</h2>
+      <p class="section-lead reveal reveal-delay-2">Much of what a patient needs has already been discovered. What keeps a known molecule from reaching a particular group is often not the biology. It is the dose, the delivery, the tolerability, or a trial that asked the wrong question of the wrong people. That gap is the whole of our work.</p>
+    </div>
+
+    <ol class="thesis-steps">
+
+      <li class="thesis-step reveal">
+        <div class="thesis-step-num" aria-hidden="true">01</div>
+        <div class="thesis-step-body">
+          <h3>We start where someone already stopped</h3>
+          <p>A terminated trial on the same idea is the cheapest answer in drug development, and the most useful one when the programme failed on dosing rather than on biology. We read that record first, so our own work begins with the questions nobody has closed.</p>
+        </div>
+      </li>
+
+      <li class="thesis-step reveal reveal-delay-1">
+        <div class="thesis-step-num" aria-hidden="true">02</div>
+        <div class="thesis-step-body">
+          <h3>We rebuild the form, not the molecule</h3>
+          <p>Working on the 505(b)(2) pathway means the safety record already exists and travels with us. We change what a combination, a delivery route or a dose can change, and we carry the established evidence forward rather than starting it again.</p>
+        </div>
+      </li>
+
+      <li class="thesis-step reveal reveal-delay-2">
+        <div class="thesis-step-num" aria-hidden="true">03</div>
+        <div class="thesis-step-body">
+          <h3>We aim where the market does not</h3>
+          <p>The burden caused by other conditions and their treatments, and diseases large companies pass over on market size. Small populations, real need, and very little competition for the problem.</p>
+        </div>
+      </li>
+
+      <li class="thesis-step reveal reveal-delay-2">
+        <div class="thesis-step-num" aria-hidden="true">04</div>
+        <div class="thesis-step-body">
+          <h3>We make the move repeatable</h3>
+          <p>Melitrix India is our research arm, and our own AI-assisted systems read the published record before a formulator opens a notebook. The point is not novelty for its own sake. It is spending laboratory time only on what is genuinely unresolved.</p>
+        </div>
+      </li>
+
+    </ol>
+
+    <p class="thesis-close reveal reveal-delay-2">Both of our lead programmes are this same move, made twice: a known molecule, a new form, a group of patients it was not reaching.</p>
+
+  </div>
+</section>
+
 <section data-screen-label="Home / What we do">
   <div class="container">
     <div class="home-sec-head">
