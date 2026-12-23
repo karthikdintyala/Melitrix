@@ -75,6 +75,11 @@
   }
   .asset-detail-list li strong { color: var(--navy); font-weight: 600; }
 
+  .focus-areas { margin-bottom: 18px; }
+  .focus-areas-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--sky-text); margin-bottom: 10px;
+  }
   .pathway-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
   .pathway-tag {
     font-size: 0.72rem;
@@ -259,6 +264,12 @@
     color: white;
     margin-bottom: 4px;
   }
+  .program-form {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.58);
+    margin-top: 4px;
+  }
   .program-category {
     font-size: 0.78rem;
     color: rgba(255,255,255,0.55);
@@ -412,13 +423,21 @@
       <h2 class="reveal reveal-delay-1">Specialty Pharmaceuticals</h2>
       <p class="lead reveal reveal-delay-2">Differentiated therapies developed on the 505(b)(2) pathway, reformulations and combinations that leverage existing safety data to reach patients faster, with a clear clinical rationale behind every program.</p>
       <ul class="asset-detail-list reveal reveal-delay-3">
-        <li><span><strong>MT-01</strong>, our lead 505(b)(2) combination program, currently in stability studies with first data expected in 2027.</span></li>
-        <li><span><strong>A second innovation program</strong> in oncology supportive care, in ideation and early formulation.</span></li>
+        <li><span><strong>MT-01</strong>, a fixed-dose topical combination cream for atopic dermatitis, developed to improve the tolerability of established therapy. In stability studies, with first data expected in 2027.</span></li>
+        <li><span><strong>MT-02</strong>, an oral tablet for chemotherapy-induced nausea and vomiting, reformulating a molecule with long-established use in pregnancy for a new patient group. In early formulation.</span></li>
 
         <li><span><strong>Regulatory-led design</strong>, submission strategy is defined before formulation work begins.</span></li>
       </ul>
+      <div class="focus-areas reveal reveal-delay-3">
+        <div class="focus-areas-label">Therapeutic focus</div>
+        <div class="pathway-tags">
+          <span class="pathway-tag accent">Dermatology</span>
+          <span class="pathway-tag accent">Neurology</span>
+          <span class="pathway-tag accent">Women's Health</span>
+        </div>
+      </div>
       <div class="pathway-tags reveal reveal-delay-3">
-        <span class="pathway-tag accent">505(b)(2) &middot; NDA</span>
+        <span class="pathway-tag">505(b)(2) &middot; NDA</span>
         <span class="pathway-tag">Reformulation</span>
         <span class="pathway-tag">Combination</span>
       </div>
@@ -428,7 +447,7 @@
       <span class="panel-index" aria-hidden="true">01</span>
       <div class="panel-caption">
         <div class="media-badge-tag">Lead program</div>
-        <div class="media-badge-text">MT-01, a 505(b)(2) combination reformulation in stability studies.</div>
+        <div class="media-badge-text">MT-01, a topical combination cream for atopic dermatitis, in stability studies.</div>
       </div>
     </div>
   </div>
@@ -446,8 +465,19 @@
         <li><span><strong>Oral solids and solutions</strong> spanning cardiology, diabetology, pain, dermatology, ophthalmology, and neurology.</span></li>
         <li><span><strong>Portfolio in selection and development</strong>, first ANDA dossiers are being prepared.</span></li>
       </ul>
+      <div class="focus-areas reveal reveal-delay-3">
+        <div class="focus-areas-label">Therapeutic areas</div>
+        <div class="pathway-tags">
+          <span class="pathway-tag accent">Cardiology</span>
+          <span class="pathway-tag accent">Diabetology</span>
+          <span class="pathway-tag accent">Pain</span>
+          <span class="pathway-tag accent">Dermatology</span>
+          <span class="pathway-tag accent">Ophthalmology</span>
+          <span class="pathway-tag accent">Neurology</span>
+        </div>
+      </div>
       <div class="pathway-tags reveal reveal-delay-3">
-        <span class="pathway-tag accent">Generics &middot; ANDA</span>
+        <span class="pathway-tag">Generics &middot; ANDA</span>
         <span class="pathway-tag">Sterile Injectables</span>
         <span class="pathway-tag">Oral Solids &amp; Liquids</span>
       </div>
@@ -567,7 +597,8 @@
       <div class="pipeline-row">
         <div>
           <div class="program-code">MT-01</div>
-          <div class="program-category">Combination reformulation</div>
+          <div class="program-category">Atopic dermatitis</div>
+          <div class="program-form">Topical cream &middot; fixed-dose combination</div>
         </div>
         <div>
           <div class="asset-class-cell"><div class="asset-class-dot dot-specialty"></div>Specialty, 505(b)(2)</div>
@@ -591,7 +622,8 @@
       <div class="pipeline-row">
         <div>
           <div class="program-code">MT-02</div>
-          <div class="program-category">Oncology supportive care (CINV)</div>
+          <div class="program-category">Chemotherapy-induced nausea and vomiting</div>
+          <div class="program-form">Oral tablet &middot; reformulation of an established molecule</div>
         </div>
         <div>
           <div class="asset-class-cell"><div class="asset-class-dot dot-specialty"></div>Specialty, 505(b)(2)</div>
